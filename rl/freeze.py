@@ -7,7 +7,7 @@ import argparse, glob, json, os, sys
 
 from rl.common import ROOT, load_json, sha256
 
-CODE = ["rl/policy.py", "rl/evaluate.py", "rl/common.py", "rl/train.py"]
+CODE = ["rl/policy.py", "rl/evaluate.py", "rl/common.py", "rl/train.py", "rl/report.py", "rl/trace.py"]
 
 
 def main():
