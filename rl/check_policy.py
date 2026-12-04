@@ -6,7 +6,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 
 from pilot.env import Campaign, Data
-from rl.common import DATA, POOL, ROUNDS, SPLIT, WELLS, check_grader, eligible, load_json, train_data
+from rl.common import DATA, POOL, ROUNDS, SPLIT, WELLS, PoolData, check_grader, eligible, load_json, train_data
 from rl.policy import FEATURES, MLPPolicy, features, pl_logp_grad, pl_sample
 
 
@@ -57,6 +57,16 @@ def main():
         assert len(req) == len(set(req)) == min(WELLS, cand.size) and all(len(st.seen[i]) < 2 for i in req)
         assert len(c.run_round(req)) == len(req)
     assert sum(len(v) for v in st.seen) == ROUNDS * WELLS
+    # 5. evaluation pool: training lines only; for a training line it equals training's leave-one-out prior
+    pd_ = PoolData(full, sp["train"])
+    assert set(full.depmap_id[pd_.pool]) == tr and not (set(full.depmap_id[pd_.pool]) & (ne | v0))
+    L_tr = int(np.flatnonzero(full.depmap_id == td.depmap_id[line])[0])
+    same = all(np.array_equal(pd_.prior(L_tr)[k], td.prior(line)[k], equal_nan=True) for k in td.prior(line))
+    assert same, "pool prior differs from training prior"
+    L_ev = int(np.flatnonzero(full.depmap_id == sorted(ne)[0])[0])
+    assert L_ev not in pd_.pool and len([L for L in pd_.pool if L != L_ev]) == len(tr)
+    print(f"ok  evaluation reference pool = the {len(tr)} training lines only (no evaluation line); for a training "
+          f"line its prior equals training's leave-one-out prior exactly")
     print(f"ok  policy fills every well with a new measurement or a first repeat "
           f"({sum(len(v) == 2 for v in st.seen)} repeats in a test campaign on training line {td.depmap_id[line]})")
 

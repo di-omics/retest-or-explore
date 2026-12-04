@@ -70,6 +70,28 @@ class SubsetData(Data):
         return self._cache[line]
 
 
+class PoolData(Data):
+    """The whole screen as campaign targets, but drug eligibility (q05), plate noise, between-line SD and
+    priors come only from a fixed reference pool of lines, minus the target line if it is in the pool.
+    With the training lines as the pool, no evaluation line enters any campaign's library, noise or priors.
+    Uses pilot/env.py's own prior formula (Data.prior) on the pool, so the grader code is untouched; for a
+    training line the result equals training's leave-one-out prior exactly (same lines, same order)."""
+
+    def __init__(self, full, pool_ids):
+        self._full = full
+        self.R, self.m, self.v, self.complete = full.R, full.m, full.v, full.complete
+        self.broad_id, self.name, self.moa = full.broad_id, full.name, full.moa
+        self.depmap_id, self.ccle_name, self.tissue = full.depmap_id, full.ccle_name, full.tissue
+        self.pool = line_index(full, pool_ids)
+        self._cache = {}
+
+    def prior(self, line):
+        if line not in self._cache:
+            rows = [L for L in self.pool if L != line] + [line]
+            self._cache[line] = Data.prior(SubsetData(self._full, rows), len(rows) - 1)
+        return self._cache[line]
+
+
 def _prior_chunk(args):
     import warnings; warnings.filterwarnings("ignore")
     lines, chunk = args

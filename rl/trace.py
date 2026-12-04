@@ -7,7 +7,8 @@ on the plate while leaving a new drug off it. X = the chosen repeat with the hig
 left off with the highest score. (If no plate has that, the reverse: the best repeat left off versus the
 lowest-scoring new drug chosen.) The score gap is split across features by integrated gradients from Y's
 features to X's. Then both choices are replayed as one extra well on the state before that plate, with
-rule v2's estimator, against plate C (held out, never shown to any policy).
+the shared estimator (rule v2's), against plate C (held out, never shown to any policy). Drug library,
+noise and priors come from the training-only reference pool, as in the evaluation.
 
 Usage: python -m rl.trace [--out rl/out] [--smoke]   (writes OUT/results/trace.txt)
 --smoke uses the first training line instead, to test the code path without touching an evaluation line.
@@ -18,7 +19,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 
 from pilot.env import Campaign, Data
-from rl.common import DATA, POOL, ROOT, ROUNDS, SPLIT, WELLS, load_json, load_rule
+from rl.common import DATA, POOL, ROOT, ROUNDS, SPLIT, WELLS, PoolData, load_json, load_rule
 from rl.policy import FEATURES, MLPPolicy, features
 
 
@@ -42,7 +43,7 @@ def main():
     est = load_rule("agent_work/rule_v2.py")
     split = load_json(SPLIT)
     line_id = sorted(split["train" if a.smoke else "new_eval_untouched"])[0]
-    d = Data(DATA)
+    d = PoolData(Data(DATA), split["train"])          # library, noise and priors from training lines only
     L = int(np.flatnonzero(d.depmap_id == line_id)[0])
     c = Campaign(d, L, POOL, ROUNDS, WELLS, seed=11)
     st = c.state
