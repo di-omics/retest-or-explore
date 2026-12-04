@@ -37,8 +37,9 @@ def load_json(path):
         return json.load(f)
 
 
-def line_index(d, names):
-    return [int(np.flatnonzero(d.ccle_name == n)[0]) for n in names]
+def line_index(d, ids):
+    """Row of each cell line, by DepMap ID (unique; some lines have no CCLE name)."""
+    return [int(np.flatnonzero(d.depmap_id == i)[0]) for i in ids]
 
 
 def check_grader():
@@ -76,10 +77,10 @@ def _prior_chunk(args):
     return {i: Data.prior(sub, i) for i in chunk}
 
 
-def train_data(full, names, workers=6):
+def train_data(full, ids, workers=6):
     """SubsetData over the training lines, with leave-one-out priors cached in data/ (not committed)."""
-    lines = line_index(full, names)
-    key = hashlib.sha256(",".join(names).encode()).hexdigest()
+    lines = line_index(full, ids)
+    key = hashlib.sha256(",".join(ids).encode()).hexdigest()
     path = os.path.join(ROOT, "data", "rl_train_priors.npz")
     keys = ("prior", "line_sd", "plate_sd", "q05")
     if os.path.exists(path):

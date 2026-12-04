@@ -20,7 +20,7 @@ import numpy as np
 
 from pilot.env import Data
 from pilot.splits import DEV_LINE, FRESH_LINES
-from rl.common import DATA, FROZEN, GRADER, GRADER_FILES, SPLIT, EVAL_SEEDS, eligible, line_index, sha256
+from rl.common import DATA, FROZEN, GRADER, GRADER_FILES, SPLIT, EVAL_SEEDS, eligible, sha256
 
 N_NEW_EVAL = 60
 DRAW_SEED = 20261204
@@ -34,8 +34,9 @@ def main():
     touched = set()
     for seed, n in ((2026, 21), (7, 12), (7, 40)):
         touched |= {int(L) for L in np.random.default_rng(seed).choice(pop, n, replace=False)}
-    v0_eval = line_index(d, FRESH_LINES)
-    assert set(v0_eval) | set(line_index(d, [DEV_LINE])) <= touched
+    by_name = lambda ns: [int(np.flatnonzero(d.ccle_name == n)[0]) for n in ns]   # v0 names are unique
+    v0_eval = by_name(FRESH_LINES)
+    assert set(v0_eval) | set(by_name([DEV_LINE])) <= touched
     untouched = [int(L) for L in pop if int(L) not in touched]
     new_eval, skipped = [], []
     for L in np.random.default_rng(DRAW_SEED).permutation(untouched):
@@ -44,8 +45,9 @@ def main():
         (new_eval if eligible(d, int(L)) else skipped).append(int(L))
     held = set(new_eval) | set(v0_eval)
     train = [int(L) for L in pop if int(L) not in held]
-    name = lambda ls: sorted(str(d.ccle_name[L]) for L in ls)
+    name = lambda ls: sorted(str(d.depmap_id[L]) for L in ls)
     split = dict(
+        ids="lines are DepMap IDs; names maps them to CCLE names (5 population lines have none)",
         population="cell lines with at least 3000 complete drug readings (as in v0)",
         population_size=len(pop),
         v0_touched=name(touched),
@@ -54,6 +56,7 @@ def main():
         new_eval_skipped_too_few_active_drugs=name(skipped),
         untouched_lines_left_for_training=len(untouched) - len(new_eval) - len(skipped),
         train=name(train),
+        names={str(d.depmap_id[L]): str(d.ccle_name[L]) for L in pop},
         draw_seed=DRAW_SEED,
         eval_campaign_seeds=list(EVAL_SEEDS),
         training_campaign_seeds="1000 and up, never an evaluation seed",
