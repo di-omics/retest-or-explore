@@ -1,0 +1,68 @@
+{
+ "low_episodes": 256,
+ "high_episodes": 4096,
+ "checkpoints": {
+  "0": {
+   "0": {
+    "file": "rl/out/runs/seed0/ep00000.npz",
+    "sha256": "5b4208231e10ea0c279866d93618c314380bbb0e6cce6b38800273504acff0d2"
+   },
+   "256": {
+    "file": "rl/out/runs/seed0/ep00256.npz",
+    "sha256": "b4d04a7fa62124dd699fc3b81270363cdf53900bb995c11cb1e1bcf32dcc6316"
+   },
+   "1024": {
+    "file": "rl/out/runs/seed0/ep01024.npz",
+    "sha256": "d51bc149b74322144073e868a86501c9f56fa8fdf51f79388321971df8b5ffc2"
+   },
+   "4096": {
+    "file": "rl/out/runs/seed0/ep04096.npz",
+    "sha256": "2ff05a546c620f4b12f5abc03c2f317f35a7cad8700456139bb07b12b811018a"
+   }
+  },
+  "1": {
+   "0": {
+    "file": "rl/out/runs/seed1/ep00000.npz",
+    "sha256": "a585b904bd3b22c92af9d1da6a02280b25196c43cf28de76638c46367bb13e77"
+   },
+   "256": {
+    "file": "rl/out/runs/seed1/ep00256.npz",
+    "sha256": "2bf28859b3c96e7aedb6e204fb818920c2593281ed4fa20e4f90714d470ca207"
+   },
+   "1024": {
+    "file": "rl/out/runs/seed1/ep01024.npz",
+    "sha256": "89a84b4ba85a2ffc3541ba2c3f54328338929f85813f1058ec7a70e1e0b81c48"
+   },
+   "4096": {
+    "file": "rl/out/runs/seed1/ep04096.npz",
+    "sha256": "aa28d4c76db8ad3d8c77a64d41b0e15f24f26e954cc42caed1839887bbd20647"
+   }
+  },
+  "2": {
+   "0": {
+    "file": "rl/out/runs/seed2/ep00000.npz",
+    "sha256": "6c6032fe4d0d732a5bd4346d9cfba23515bb01efd9f390b8663cc16b8efc6493"
+   },
+   "256": {
+    "file": "rl/out/runs/seed2/ep00256.npz",
+    "sha256": "03b11eca2327dc17ebd7e46c3461539444eb8ad845b8033a0e31c30580c35374"
+   },
+   "1024": {
+    "file": "rl/out/runs/seed2/ep01024.npz",
+    "sha256": "4e0ad2f3e101a6d9025559976b66e39a3cb12177ea06a1f5196de509a03b7c23"
+   },
+   "4096": {
+    "file": "rl/out/runs/seed2/ep04096.npz",
+    "sha256": "4f990d913f34901ddc6396fd116bedca63634ffb61e2a418ca9b2323a108341b"
+   }
+  }
+ },
+ "code_sha256": {
+  "rl/policy.py": "a3fa1bb5b952beba93f06d59b5a8f836190a192d336fcc2964e8acbcb39f19f6",
+  "rl/evaluate.py": "32210c2f5d73e4748442c0db47b68ed3419fda0971402b43f3359ea3a0ad2171",
+  "rl/common.py": "158c592578111e72242ce592953a931d52123d18b11ae2c4006d2d5f65c0da9b",
+  "rl/train.py": "48b2d59c6893323ffd8b009aa81ac9ae63ff35821e2351d7542c96bd8a67eeb4",
+  "rl/report.py": "df2db45750cb9dbb0f54901f4f526a1da0f549a81fc55ecde8da586ecc8df898",
+  "rl/trace.py": "f54eb04e35b4c9582da5c87c9d49242a5bb3602ba9eff309950eb52528475adc"
+ }
+}

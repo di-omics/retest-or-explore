@@ -1,0 +1,73 @@
+{
+ "seed": 2,
+ "episodes": 4096,
+ "checkpoints": [
+  0,
+  256,
+  1024,
+  4096
+ ],
+ "batch": 8,
+ "rollouts": 4,
+ "lr": 0.02,
+ "hidden": 16,
+ "n_params": 256,
+ "train_lines_eligible": 295,
+ "train_lines_in_split": 295,
+ "estimator": "agent_work/rule_v2.py",
+ "code_sha256": {
+  "rl/policy.py": "a3fa1bb5b952beba93f06d59b5a8f836190a192d336fcc2964e8acbcb39f19f6",
+  "rl/train.py": "48b2d59c6893323ffd8b009aa81ac9ae63ff35821e2351d7542c96bd8a67eeb4",
+  "pilot/env.py": "829246c401fc041a92ea1afa8ff816779e1bdae881602b9bb39a7a7ba9831b8a",
+  "agent_work/rule_v2.py": "766de072cb5a026fb18764787a4f0771635688b12398dacff3a697f68b13f823"
+ },
+ "monitoring": "per training campaign, reward minus the fixed baseline's wells with the same estimator; not used for gradients",
+ "setup_seconds": {
+  "wall": 21.03470206260681,
+  "cpu": 9.116625
+ },
+ "machine": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processor": "arm",
+  "cpus": 10,
+  "threads_per_run": 1
+ },
+ "saved": {
+  "0": {
+   "file": "ep00000.npz",
+   "updates": 0,
+   "episodes": 0,
+   "wells_replayed": 0,
+   "estimator_calls": 0,
+   "train_wall_seconds": 0.0,
+   "train_cpu_seconds": 0.0
+  },
+  "256": {
+   "file": "ep00256.npz",
+   "updates": 8,
+   "episodes": 256,
+   "wells_replayed": 98304,
+   "estimator_calls": 256,
+   "train_wall_seconds": 121.8,
+   "train_cpu_seconds": 117.0
+  },
+  "1024": {
+   "file": "ep01024.npz",
+   "updates": 32,
+   "episodes": 1024,
+   "wells_replayed": 393216,
+   "estimator_calls": 1024,
+   "train_wall_seconds": 481.8,
+   "train_cpu_seconds": 467.1
+  },
+  "4096": {
+   "file": "ep04096.npz",
+   "updates": 128,
+   "episodes": 4096,
+   "wells_replayed": 1572864,
+   "estimator_calls": 4096,
+   "train_wall_seconds": 1874.9,
+   "train_cpu_seconds": 1797.5
+  }
+ }
+}

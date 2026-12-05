@@ -1,0 +1,21 @@
+Line ACH-000042 (PANC0203_PANCREAS; tissue: pancreas), campaign seed 11, plate 2 of 4: 384 candidates (96 possible repeats), 96 wells.
+Policy: training seed 0, 4096 training episodes, deterministic. Case: repeat chosen over a new measurement.
+
+X (repeat candidate): PD-0325901 (MEK inhibitor)
+   prior -0.22, between-line SD 1.28, plate noise SD 0.63; plates read so far: -3.66
+   policy score +2.552 (plate cut-off -0.811)
+Y (new candidate): monobenzone (melanin inhibitor)
+   prior +0.01, between-line SD 0.47, plate noise SD 0.50; plates read so far: none
+   policy score -0.860 (plate cut-off -0.811)
+
+Why X scored +3.412 versus Y (integrated gradients, sums to +3.412):
+   log_between_line_sd    X +0.74  Y -0.25  contribution +2.336
+   repeat                 X +1.00  Y +0.00  contribution -1.819
+   z                      X -1.83  Y +0.00  contribution +1.260
+   abs_z                  X +1.83  Y +0.00  contribution +0.828
+   moa_reads              X +1.04  Y +0.00  contribution +0.790
+
+Replay of the two choices as one extra well, from the state before this plate (historical readings; plate C is held out):
+   before: estimates X -3.08, Y +0.02; plate C reads X -3.72, Y -0.01; squared error on X and Y 0.42
+   repeat X    reads -2.58 -> estimates X -2.88, Y +0.02; squared error on X and Y 0.71; on all 384 drugs 295.8 (before 295.6)
+   test new Y  reads +1.06 -> estimates X -3.08, Y +0.39; squared error on X and Y 0.58; on all 384 drugs 295.6 (before 295.6)
