@@ -2,3 +2,4 @@
 __pycache__/
 data/
 agent_work/results_*.csv
+scaling/out/results/smoke_*
