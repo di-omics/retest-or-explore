@@ -55,5 +55,14 @@ and priors from the training lines only). Only the wells differ.
 
 ## Results
 
-`out/results/RESULTS.md` and `out/results/summary.json`; one row per planner x campaign x plate in
+By the decision rules frozen in the plan, on the 240 test campaigns:
+
+- Winner at 384 wells: the rule v2 planner, error cut 31.3% (95% interval 27.8 to 34.7), ahead of every other
+  planner.
+- RL keeps improving through 16,384 training episodes: 30.5% (27.0 to 33.9), 2.25 points above fixed sampling
+  (1.56 to 2.90) and 0.78 below rule v2 (0.44 to 1.15), with smaller steps at each budget (16,384 minus 4,096:
+  +0.60, +0.05 to +1.34). By the frozen rule no plateau is reached within the budgets.
+- Wells to reach the prespecified error level: rule v2 212, RL at 16,384 episodes 253, fixed sampling 336.
+
+Details: `out/results/RESULTS.md` and `out/results/summary.json`; one row per planner x campaign x plate in
 `out/results/plates_stage*.csv`.

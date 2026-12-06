@@ -1,0 +1,172 @@
+{
+ "stages": [
+  {
+   "stage": 1,
+   "max_budget": 4096,
+   "frozen_at": "2026-12-05 16:57:56 PST",
+   "checkpoints": [
+    {
+     "seed": 0,
+     "episodes": 0,
+     "file": "scaling/out/runs/seed0/ep00000.npz",
+     "sha256": "5b4208231e10ea0c279866d93618c314380bbb0e6cce6b38800273504acff0d2"
+    },
+    {
+     "seed": 1,
+     "episodes": 0,
+     "file": "scaling/out/runs/seed1/ep00000.npz",
+     "sha256": "a585b904bd3b22c92af9d1da6a02280b25196c43cf28de76638c46367bb13e77"
+    },
+    {
+     "seed": 2,
+     "episodes": 0,
+     "file": "scaling/out/runs/seed2/ep00000.npz",
+     "sha256": "6c6032fe4d0d732a5bd4346d9cfba23515bb01efd9f390b8663cc16b8efc6493"
+    },
+    {
+     "seed": 3,
+     "episodes": 0,
+     "file": "scaling/out/runs/seed3/ep00000.npz",
+     "sha256": "a0ee30ce8a7fffb0e5ee2b3f9a3356f8fe3bdea3f0351bc4e6af1124d183113c"
+    },
+    {
+     "seed": 0,
+     "episodes": 64,
+     "file": "scaling/out/runs/seed0/ep00064.npz",
+     "sha256": "9bb2147db4b7c041b7b8bc6c5e5cf8de6827525859dfb601d3a4f57173d4bf1a"
+    },
+    {
+     "seed": 1,
+     "episodes": 64,
+     "file": "scaling/out/runs/seed1/ep00064.npz",
+     "sha256": "333b4fe556f1bc3e03e838019796dd9f7d8b88b28bf61be266ec274e306b4efc"
+    },
+    {
+     "seed": 2,
+     "episodes": 64,
+     "file": "scaling/out/runs/seed2/ep00064.npz",
+     "sha256": "a311484d291254bb6ec5978ae62f755c6810c7c2515ddb23734a3bee1fd7e95e"
+    },
+    {
+     "seed": 3,
+     "episodes": 64,
+     "file": "scaling/out/runs/seed3/ep00064.npz",
+     "sha256": "7ab9628bd3b7d4018d0d4472aa59d4fafeb1a859d9302b5a390f593f55ac3bf0"
+    },
+    {
+     "seed": 0,
+     "episodes": 256,
+     "file": "scaling/out/runs/seed0/ep00256.npz",
+     "sha256": "90483b266e03137ad337f2fe0ad7ee7ab16e60098f0852a0bf244f28df5f032e"
+    },
+    {
+     "seed": 1,
+     "episodes": 256,
+     "file": "scaling/out/runs/seed1/ep00256.npz",
+     "sha256": "9c66ae9b6e6c1f20ce956a23bea175b14f0397cd9a9ed27bd99d10cee7400f42"
+    },
+    {
+     "seed": 2,
+     "episodes": 256,
+     "file": "scaling/out/runs/seed2/ep00256.npz",
+     "sha256": "d98746bd0d3e0dc9b6c04e55ec7d9a27d26cd9323f565af9bc8614dafccb00eb"
+    },
+    {
+     "seed": 3,
+     "episodes": 256,
+     "file": "scaling/out/runs/seed3/ep00256.npz",
+     "sha256": "ff58c1fd646e1f09cd11b08084386a2be46b94577352cfc167dcf1c4d17fe026"
+    },
+    {
+     "seed": 0,
+     "episodes": 1024,
+     "file": "scaling/out/runs/seed0/ep01024.npz",
+     "sha256": "788552236b67a33f613ef59d07a0eaba12c719dd9ebe162e4d309872587e93d8"
+    },
+    {
+     "seed": 1,
+     "episodes": 1024,
+     "file": "scaling/out/runs/seed1/ep01024.npz",
+     "sha256": "bf64df458d41e04e620eb5b4b8334307154ec6526a0b0bc4f83a4a03b0bd09b2"
+    },
+    {
+     "seed": 2,
+     "episodes": 1024,
+     "file": "scaling/out/runs/seed2/ep01024.npz",
+     "sha256": "fefe377f35fb6e96a3a77490f0e65e94e4851b7171f14ee2402cb2fe4233670f"
+    },
+    {
+     "seed": 3,
+     "episodes": 1024,
+     "file": "scaling/out/runs/seed3/ep01024.npz",
+     "sha256": "209771876d3ad5aedb9bf683d540a78a7eb09d393aca687088ae894f2c55fcf0"
+    },
+    {
+     "seed": 0,
+     "episodes": 4096,
+     "file": "scaling/out/runs/seed0/ep04096.npz",
+     "sha256": "53c2ccacdbf9744d152e25800842327e659aa24dee237b115a549c3669ed7593"
+    },
+    {
+     "seed": 1,
+     "episodes": 4096,
+     "file": "scaling/out/runs/seed1/ep04096.npz",
+     "sha256": "05a1a34974546c21dfbe434bd32e0f6f7f6ec6beb4531d83726ec177dad4cf73"
+    },
+    {
+     "seed": 2,
+     "episodes": 4096,
+     "file": "scaling/out/runs/seed2/ep04096.npz",
+     "sha256": "40a24b00a68225109efeff2fba8efe4951e7105a645f8aaefd14d6bebf12701d"
+    },
+    {
+     "seed": 3,
+     "episodes": 4096,
+     "file": "scaling/out/runs/seed3/ep04096.npz",
+     "sha256": "6b47733ff533b8c67b00ceb4c373740fb9c6226e1c92a0bb774bcaffdae83bd7"
+    }
+   ],
+   "code_sha256": {
+    "scaling/common.py": "b848337bc3fac1e0e956842382829c85f91a277f5d0b51f398c404dc93c1ff52",
+    "scaling/evaluate.py": "ffaf8ab0af0b58686e6cecc907bddce0ca593aef4915094f436243aaafc94402",
+    "scaling/freeze_policies.py": "21781da25f4696a572025fcd465b9f1202e5a9db9d14e6190c08b1d30b5383a0"
+   }
+  },
+  {
+   "stage": 2,
+   "max_budget": 16384,
+   "frozen_at": "2026-12-05 18:45:59 PST",
+   "checkpoints": [
+    {
+     "seed": 0,
+     "episodes": 16384,
+     "file": "scaling/out/runs/seed0/ep16384.npz",
+     "sha256": "075b7e8f054665553393f1e4b44faa54adf7f5d9560b319cc1c1e53874565d15"
+    },
+    {
+     "seed": 1,
+     "episodes": 16384,
+     "file": "scaling/out/runs/seed1/ep16384.npz",
+     "sha256": "8d8bc27c54f746ca87fc0d5c5cb838ce60c36e519062c0d26be3a182af6e8249"
+    },
+    {
+     "seed": 2,
+     "episodes": 16384,
+     "file": "scaling/out/runs/seed2/ep16384.npz",
+     "sha256": "3d9e5243811ff26aeb7f7a618372e483a8f56e2dc1a9fca1b7daf6eb6467e74e"
+    },
+    {
+     "seed": 3,
+     "episodes": 16384,
+     "file": "scaling/out/runs/seed3/ep16384.npz",
+     "sha256": "06789195933a8a64b127a789fe43b6ce57abd1d65a095cbe663597bc4d4da39f"
+    }
+   ],
+   "code_sha256": {
+    "scaling/common.py": "b848337bc3fac1e0e956842382829c85f91a277f5d0b51f398c404dc93c1ff52",
+    "scaling/evaluate.py": "ffaf8ab0af0b58686e6cecc907bddce0ca593aef4915094f436243aaafc94402",
+    "scaling/freeze_policies.py": "21781da25f4696a572025fcd465b9f1202e5a9db9d14e6190c08b1d30b5383a0"
+   }
+  }
+ ]
+}

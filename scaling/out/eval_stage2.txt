@@ -1,0 +1,1 @@
+240 campaigns x 4 planners x 4 plates in 190 s (3840 of 3840 estimator calls computed, the rest reused) -> scaling/out/results/plates_stage2.csv
