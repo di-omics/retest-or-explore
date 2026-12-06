@@ -1,0 +1,101 @@
+{
+ "question": "At the same well budget, does a policy trained by RL at increasing training budgets beat fixed sampling and the strongest scripted rule at predicting held-out drug responses on cell lines it never saw, and where does extra RL training stop helping?",
+ "data": {
+  "file": "data/prism_reps.npz",
+  "what": "PRISM Repurposing 19Q4 primary screen (2.5 uM), 3 replicate plates per (cell line, drug); historical readings replayed, no experiment runs"
+ },
+ "campaign": {
+  "drugs": 384,
+  "plates": 4,
+  "wells_per_plate": 96,
+  "library": "active (pilot/env.py)",
+  "test_campaign_seeds": [
+   11,
+   12,
+   13
+  ],
+  "reveal": "each drug's 3 historical plates are shuffled into A (first test), B (repeat) and C (held out, used only for scoring)",
+  "repeats": "a repeat reads plate B, a real independent replicate of the same line and drug; at most one repeat per drug; every reading, first test or repeat, takes one well"
+ },
+ "pool": "drug library, plate noise and priors from the training lines only (rl.common.PoolData)",
+ "estimator": "agent_work/rule_v2.py predict, unchanged: the same prediction function for every planner",
+ "planners": {
+  "scripted": [
+   {
+    "name": "screen_once",
+    "file": "pilot/rule_screen_once.py",
+    "what": "fixed sampling: test each drug once in library order, never repeat"
+   },
+   {
+    "name": "standard_rule",
+    "file": "agent_work/rule_baseline.py",
+    "what": "repeat any first reading more than 2 plate-noise SDs from its prior, then test new drugs in library order"
+   },
+   {
+    "name": "rule_v2",
+    "file": "agent_work/rule_v2.py",
+    "what": "rule v2's planner (value of information), the strongest scripted planner so far"
+   }
+  ],
+  "rl": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "budgets_episodes": [
+    0,
+    64,
+    256,
+    1024,
+    4096,
+    16384
+   ],
+   "play": "deterministic: each plate's top-scoring wells",
+   "training": "scaling/train.py: the pilot's REINFORCE (rl/train.py's rollout and Adam), 14 features, 16 hidden units, 8 campaigns x 4 rollouts per update, Adam lr 0.02, training lines only"
+  }
+ },
+ "metrics": {
+  "error_by_plate": "pooled error E(w) = sum of MSE / sum of prior MSE over the test campaigns, after 96, 192, 288 and 384 wells (E(0) = 1); skill = 1 - E",
+  "final": "E and skill at 384 wells",
+  "wells_to_target": "the first well count at which E(w) <= the target, linear between plate ends with E(0) = 1; 'not reached' if E(384) > target; also the share of campaigns at or below the target after each plate",
+  "rl": "per budget: each training seed, and the mean over the 4 seeds"
+ },
+ "target": {
+  "definition": "E(384) of fixed sampling (screen_once) on the training lines, campaign seeds 11-13, with leave-one-out priors from the other training lines",
+  "value": 0.730621,
+  "error_by_plate_on_training_lines": {
+   "96": 0.835035,
+   "192": 0.787896,
+   "288": 0.75616,
+   "384": 0.730621
+  },
+  "campaigns": 825,
+  "training_lines_used": 275
+ },
+ "uncertainty": {
+  "draws": 4000,
+  "lines": "resample test lines with replacement (each keeps its 3 campaigns), numpy default_rng(0)",
+  "seeds": "for seed means, also resample the 4 training seeds with replacement in each draw, numpy default_rng(1)",
+  "interval": "2.5% and 97.5% quantiles"
+ },
+ "decision_rules": {
+  "winner": "the highest skill at 384 wells; a planner wins only if the 95% interval of its difference with every other planner lies above 0; otherwise the top planners are reported as tied",
+  "rl_plateau": "extra RL training stops helping at the smallest budget B such that, for every larger budget B', the 95% interval of skill(B') - skill(B) (mean over seeds) includes 0 or lies below it"
+ },
+ "frozen_code_sha256": {
+  "pilot/env.py": "829246c401fc041a92ea1afa8ff816779e1bdae881602b9bb39a7a7ba9831b8a",
+  "agent_work/rule_v2.py": "766de072cb5a026fb18764787a4f0771635688b12398dacff3a697f68b13f823",
+  "agent_work/rule_baseline.py": "b9c804704fce0ab59a4c3a549d3c5f294ec15edd1f2e506a3674626496b82c63",
+  "pilot/rule_screen_once.py": "e0ea1911e530ae9443057c1f8ce951ed35086fa90ec812d9464938856c143108",
+  "rl/policy.py": "a3fa1bb5b952beba93f06d59b5a8f836190a192d336fcc2964e8acbcb39f19f6",
+  "rl/train.py": "48b2d59c6893323ffd8b009aa81ac9ae63ff35821e2351d7542c96bd8a67eeb4",
+  "rl/common.py": "158c592578111e72242ce592953a931d52123d18b11ae2c4006d2d5f65c0da9b",
+  "scaling/common.py": "b848337bc3fac1e0e956842382829c85f91a277f5d0b51f398c404dc93c1ff52",
+  "scaling/freeze.py": "a1ce2ae044d70e3621ae4f70d9a33ec7b4e20491534a4f3801504baf0ecf78ef",
+  "scaling/train.py": "917cb30e01c118e1873aa2b4f934e966cfea2c8f4de5608e318ac6a44b9a1211"
+ },
+ "data_sha256": "48ac0f0ec5c0bbd8649ee67f3ec965408a08f17ac59c82e569ed83c1b4aaa612",
+ "split_sha256": "da0aba4dc6ef1e4234e55418ac35b11222d4043012a1e725a455b14bcecd550d"
+}
