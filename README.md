@@ -1,14 +1,28 @@
 # Retest or explore
 
-When a lab agent sees a surprising reading, should it spend the next well repeating the measurement or testing
-something new? This is a small replay benchmark for that choice, built on a public drug screen (PRISM
-Repurposing, 19Q4) read on 3 replicate plates. This is v0: 1 dataset, 1 fixed baseline, 1 agent run. A later
-[reinforcement learning (RL) pilot](#rl-pilot), not part of v0, trains a small policy for the same choice on the
-same data.
+Does reinforcement learning (RL) with a lab in the loop choose experiments better as it trains longer? Here the
+lab is a replay of real measurements: a public drug screen (PRISM Repurposing, 19Q4) read on 3 replicate plates,
+so that every repeat and every new test returns a reading that really happened, and every choice is scored
+against a third plate that no choice can see. No new experiment runs. The same question on the physical side, a
+simulated Hamilton STARlet with transfer errors, is [star-assay-bench](https://github.com/di-omics/star-assay-bench).
+
+The choice in every campaign: when a lab agent sees a surprising reading, should it spend the next well
+repeating the measurement or testing something new?
+
+| Part | Result (same campaigns and 384-well budget for every planner in a part) |
+|---|---|
+| [v0](#results): 1 fixed baseline and 1 coding agent's rules, on 20 held-out cell lines | The agent's revised rule scored 0.216, against 0.154 for the fixed baseline. |
+| [RL pilot](#rl-pilot): a small policy trained to 4,096 episodes, scored on 60 new lines | 0.305: just above the fixed baseline (0.298), below the agent's rule v2 planner (0.316). |
+| [Scaling RL](#scaling-rl): the pilot's policy design, retrained from scratch (4 seeds, 275 training lines) up to 16,384 episodes, scored on 80 lines never used for testing before | 0.305, up from 0.299 at 4,096 episodes in the same runs and still rising; above never retest (0.282) and the fixed baseline (0.293), below rule v2's planner (0.313). |
+
+The 3 parts use different test lines and priors, so compare scores within a part, not across parts.
+
+v0 is a small replay benchmark for that choice: 1 dataset, 1 fixed baseline, 1 agent run. The RL pilot and the
+scaling run came later and are not part of v0; they train a small policy for the same choice on the same data.
 
 ## Results
 
-20 cell lines that no rule was tuned on, 3 campaigns each, the same 384 wells for every rule. A campaign is 1
+20 cell lines that no rule was tuned on, 3 campaigns each, the same 384-well budget for every rule. A campaign is 1
 simulated screen of 384 wells on 1 cell line. The score is the share of squared prediction error, against a
 held-out third plate, that screening removes ([formula](#the-score)): 0 means no better than not screening.
 
@@ -160,6 +174,51 @@ it. Like v0, the pilot replays historical readings, with at most 1 repeat per dr
 and the data limits listed for v0 apply here too. [Design, protocol and rerun](rl/README.md),
 [full results](rl/out/results/RESULTS.md).
 
+## Scaling RL
+
+Does the pilot's policy design keep improving with more training, and does it catch the strongest scripted planner?
+The pilot's network and training method, retrained from scratch: 4 seeds trained to 0, 64, 256, 1,024, 4,096 and
+16,384 episodes on 275 training cell lines, then scored on 80 test lines (3 campaigns each, 240 in all), drawn from
+the pilot's training lines that v0 never inspected and that were never test lines before; no policy scored here was
+trained on them. The test lines, the analysis plan, a prespecified error level and the hashes of every file that
+defines the campaigns, the planners and the training were frozen before any training (`scaling/frozen/`, commit
+3ad44ed). The code that plays the test lines was hashed before any test line was played, and each trained
+checkpoint before it played one (`scaling/out/frozen_policies.json`); every evaluation checks those hashes first.
+Every planner's wells go through rule v2's estimator, and the score after 384 wells is v0's score: the share of the
+prior's error that screening removes.
+
+| Planner | Score after 384 wells (95% interval) |
+|---|---|
+| Never retest (fixed sampling): each drug once, in library order | 0.282 (0.247 to 0.319) |
+| Fixed baseline (standard repeat rule): retest a reading more than 2 noise SDs from its prior | 0.293 (0.257 to 0.328) |
+| RL, untrained | 0.281 (0.245 to 0.318) |
+| RL, 64 episodes | 0.257 (0.206 to 0.305) |
+| RL, 256 episodes | 0.271 (0.233 to 0.311) |
+| RL, 1,024 episodes | 0.291 (0.256 to 0.327) |
+| RL, 4,096 episodes | 0.299 (0.264 to 0.335) |
+| RL, 16,384 episodes | 0.305 (0.270 to 0.339) |
+| Rule v2's planner (written by the coding agent in v0) | 0.313 (0.278 to 0.347) |
+
+RL rows are the mean of 4 seeds; each plate is filled with its 96 top-scoring wells (no sampling).
+
+- **More training kept helping, by smaller steps.** From 1,024 episodes on, the mean score rose at each larger
+  budget, and 16,384 episodes beat 4,096 by 0.0060 (95% interval 0.0005 to 0.0134): by the plan's frozen rule,
+  no plateau was reached. Small budgets did not help: 64 and 256 episodes scored below the untrained policy
+  (0.257 and 0.271 against 0.281), within the noise.
+- **It beat both simple rules, but not rule v2's planner.** At 16,384 episodes RL beat never retest by 0.0225
+  (0.0156 to 0.0290) and the fixed baseline by 0.0123 (0.0071 to 0.0171), and stayed 0.0078 below rule v2's
+  planner (0.0044 to 0.0115), the winner by the frozen rule.
+- **Wells to a prespecified error level** (a score of 0.269, what never retest reaches with all 384 wells on the
+  training lines; interpolated between plate ends): rule v2's planner 212 (95% interval 125 to 336), RL at 16,384
+  episodes 253 (167 to 379), never retest 336 (228 to more than 384). The intervals overlap.
+
+Limits: the pilot's (1 dataset, 1 small network, 1 set of training settings, replayed historical readings with at
+most 1 repeat per drug, no new experiment, and [v0's data limits](#limits-of-v0)), with 4 seeds and about 125 CPU
+minutes of training per seed at the largest budget. Every budget is a checkpoint of the same 4 runs. The shared
+estimator is rule v2's: its planner was written with it and RL was trained through it, while the 2 simple planners
+were not built for it. The intervals resample the test lines, and for RL means also the seeds. [Design, plan and
+rerun](scaling/README.md), [full results](scaling/out/results/RESULTS.md).
+
 ## Run
 
 Python 3.12 with numpy and pandas. The comparison takes about 5 minutes on a laptop.
@@ -181,9 +240,13 @@ then 67 of evaluation on 6 workers. The evaluation is about 50 minutes of CPU wo
 should finish sooner. The committed RL results were produced with Python 3.12.13, numpy 2.5.5 and pandas 3.1.2;
 `requirements.txt` does not pin them.
 
+`bash scaling/run_all.sh /tmp/scaling-rerun` reruns the scaling run the same way, after the same 4 commands
+([details](scaling/README.md#run-it)): about 3 hours on the same laptop, most of it training 4 seeds to 16,384
+episodes.
+
 ## Layout
 
-`pilot/` holds v0; the RL pilot is in `rl/`.
+`pilot/` holds v0; the RL pilot is in `rl/` and the scaling run in `scaling/`.
 
 - `pilot/fetch.py`, `pilot/prepare.py`: download the screen and build the replicate array
 - `pilot/env.py`: the campaign (plates A, B and C), what the agent sees, and the score
@@ -199,3 +262,6 @@ should finish sooner. The committed RL results were produced with Python 3.12.13
 - `rl/`: the RL pilot. `rl/frozen/` holds the frozen split and the hashes of the scoring code; the rest is the
   policy, training, evaluation, and the committed run in `rl/out/` with its console logs (`eval_log.txt`,
   `train_seed*.txt`; a rerun prints these to the screen) ([README](rl/README.md))
+- `scaling/`: the scaling run. `scaling/frozen/` holds the test split and the analysis plan, frozen before any
+  training; the rest is training, a staged freeze of the policies, plate-by-plate evaluation, the report, and the
+  committed run in `scaling/out/` ([README](scaling/README.md))

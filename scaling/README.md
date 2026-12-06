@@ -11,19 +11,35 @@ was read on 3 replicate plates: plate A is the first test, plate B the repeat, p
 only for scoring. So a repeat is offered only because a real second measurement exists, it costs a well like
 any other reading, and a third measurement stays hidden. No experiment runs.
 
-## Frozen before any training (commit 8b792df)
+## Frozen before any training (commit 3ad44ed)
 
-- `frozen/split.json`: 80 test lines, a fresh seeded draw from lines that no earlier work inspected or
-  evaluated; 275 training lines (the rest of the population, minus v0's 20 evaluation lines).
+- `frozen/split.json`: 80 test lines and 275 training lines (the rest of the population, minus v0's 20 evaluation
+  lines). The test lines are a fresh seeded draw from the pilot's training lines that v0 never inspected and that
+  were never test lines before; no policy scored here was trained on them. `freeze.py` and `split.json` call them
+  never evaluated, meaning never a test line: as training lines they had been used in earlier training and
+  development.
 - `frozen/plan.json`: the planners, RL seeds (0 to 3) and budgets (0, 64, 256, 1,024, 4,096 and 16,384
   episodes), the metrics, the bootstrap, the 2 decision rules, the hashes of every file that defines the
-  benchmark, and the prespecified error level: E = 0.7306, the pooled error that fixed sampling reaches with
-  all 384 wells on the training lines (an error cut of 26.9%).
+  campaigns, the planners and the training, and the prespecified error level: E = 0.7306, the pooled error that
+  fixed sampling reaches with all 384 wells on the training lines (an error cut of 26.9%).
+
+The 3 commits that add `scaling/` were made on 5 Dec, at their author dates (PST, UTC-8: this one at 16:07:16;
+training started at 16:07:53, `out/train_wall.txt`), and copied into this repository on 6 Dec, their commit dates.
+
+## Frozen before test play
+
+`out/frozen_policies.json` records the hash of the code that plays the test lines (`common.py`, `evaluate.py`,
+`freeze_policies.py`), taken before any test line was played, and of every trained checkpoint, each taken before it
+played a test line. It went in 2 stages: the checkpoints up to 4,096 episodes were scored while the 16,384-episode
+training, whose settings the plan fixed and which never sees a test line, was still running. `report.py`, which
+pools the saved plates and applies the 2 decision rules, is not hashed; it was committed with the evaluation code,
+before any test play, and has not changed since.
 
 ## Planners
 
-- Fixed sampling: test each drug once, in library order, never repeat.
-- Standard repeat rule: repeat any first reading more than 2 plate-noise SDs from its prior.
+- Fixed sampling ("never retest" in the main README): test each drug once, in library order, never repeat.
+- Standard repeat rule ("the fixed baseline" in the main README, `agent_work/rule_baseline.py`): repeat any first
+  reading more than 2 plate-noise SDs from its prior.
 - Rule v2's planner (value of information): the strongest scripted planner so far.
 - RL: the replay pilot's policy (14 features, 16 hidden units, REINFORCE with a Plackett-Luce well sampler),
   trained on the training lines only, played deterministically (each plate's top-scoring wells).
@@ -40,7 +56,7 @@ and priors from the training lines only). Only the wells differ.
 
 ## Run it
 
-    bash scaling/run_all.sh /tmp/scaling-rerun          # everything, about 3 hours on this Mac
+    bash scaling/run_all.sh /tmp/scaling-rerun          # everything, about 3 hours on a 10-core laptop
     .venv/bin/python -m scaling.evaluate --smoke        # code check on 2 training lines; never touches a test line
     .venv/bin/python -m scaling.report --smoke
 
@@ -59,10 +75,12 @@ By the decision rules frozen in the plan, on the 240 test campaigns:
 
 - Winner at 384 wells: the rule v2 planner, error cut 31.3% (95% interval 27.8 to 34.7), ahead of every other
   planner.
-- RL keeps improving through 16,384 training episodes: 30.5% (27.0 to 33.9), 2.25 points above fixed sampling
-  (1.56 to 2.90) and 0.78 below rule v2 (0.44 to 1.15), with smaller steps at each budget (16,384 minus 4,096:
-  +0.60, +0.05 to +1.34). By the frozen rule no plateau is reached within the budgets.
-- Wells to reach the prespecified error level: rule v2 212, RL at 16,384 episodes 253, fixed sampling 336.
+- RL: 64 and 256 episodes scored below the untrained policy (within the noise); from 256 episodes on, each
+  larger budget scored higher, by smaller steps (+1.91, +0.83 and +0.60 points; 16,384 minus 4,096: +0.60, +0.05
+  to +1.34). At 16,384 episodes: 30.5% (27.0 to 33.9), 2.25 points above fixed sampling (1.56 to 2.90) and 0.78
+  below rule v2 (0.44 to 1.15). By the frozen rule no plateau is reached within the budgets.
+- Wells to reach the prespecified error level (linear between plate ends): rule v2 212 (95% interval 125 to
+  336), RL at 16,384 episodes 253 (167 to 379), fixed sampling 336 (228 to more than 384).
 
 Details: `out/results/RESULTS.md` and `out/results/summary.json`; one row per planner x campaign x plate in
 `out/results/plates_stage*.csv`.
