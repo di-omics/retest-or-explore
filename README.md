@@ -14,11 +14,14 @@ repeating the measurement or testing something new?
 | [v0](#results): 1 fixed baseline and 1 coding agent's rules, on 20 held-out cell lines | The agent's revised rule scored 0.216, against 0.154 for the fixed baseline. |
 | [RL pilot](#rl-pilot): a small policy trained to 4,096 episodes, scored on 60 new lines | 0.305: just above the fixed baseline (0.298), below the agent's rule v2 planner (0.316). |
 | [Scaling RL](#scaling-rl): the pilot's policy design, retrained from scratch (4 seeds, 275 training lines) up to 16,384 episodes, scored on 80 lines never used for testing before | 0.305, up from 0.299 at 4,096 episodes in the same runs and still rising; above never retest (0.282) and the fixed baseline (0.293), below rule v2's planner (0.313). |
+| [Where RL loses](#where-rl-loses): rule v2's planner and the scaling run's 4 RL policies at 16,384 episodes, replayed on its 80 test lines with each campaign's 4 plates of 96 wells split between them (no training, no new data) | Most of RL's 0.0078 gap to rule v2's planner comes late: 0.0067 from plates 3 and 4, 0.0002 from plate 1. |
 
-The 3 parts use different test lines and priors, so compare scores within a part, not across parts.
+The first 3 parts use different test lines and priors, so compare scores within a part, not across parts. The last
+part reuses the scaling run's campaigns and splits its gap.
 
 v0 is a small replay benchmark for that choice: 1 dataset, 1 fixed baseline, 1 agent run. The RL pilot and the
-scaling run came later and are not part of v0; they train a small policy for the same choice on the same data.
+scaling run came later and are not part of v0; they train a small policy for the same choice on the same data. The
+last part replays the scaling run's saved policies to find where RL loses; it trains nothing.
 
 ## Results
 
@@ -219,6 +222,40 @@ estimator is rule v2's: its planner was written with it and RL was trained throu
 were not built for it. The intervals resample the test lines, and for RL means also the seeds. [Design, plan and
 rerun](scaling/README.md), [full results](scaling/out/results/RESULTS.md).
 
+## Where RL loses
+
+Where in a campaign does RL at 16,384 episodes fall behind rule v2's planner? The scaling run's 4 saved policies and
+rule v2's planner replay the scaling run's 240 test campaigns with each of the 4 plates planned by one or the other,
+in all 16 combinations, with no training and no new data. Rule v2's estimator makes every prediction, as in the
+scaling run, so only the choice of wells differs. This analysis was not in the scaling run's frozen plan: it was
+designed after those results, on the same 80 test lines, and its intervals are not adjusted for its many
+comparisons.
+
+| Plate (96 wells each) | Part of RL's gap to rule v2's planner at 384 wells (95% interval) | Share of the gap |
+|---|---|---|
+| 1 | 0.0002 (-0.0001 to 0.0006) | 3% |
+| 2 | 0.0009 (0.0001 to 0.0018) | 11% |
+| 3 | 0.0027 (0.0015 to 0.0040) | 35% |
+| 4 | 0.0040 (0.0022 to 0.0058) | 51% |
+| All 4 | 0.0078 (0.0044 to 0.0115) | 100% |
+
+A plate's part is the rise in the final score when rule v2's planner instead of RL plans that plate, averaged over
+every order of handing the 4 plates over (a Shapley split). The parts add up to the gap, which is the scaling run's.
+
+- **Most of the gap comes from plates 3 and 4:** 0.0067 (0.0039 to 0.0096), more than from plates 1 and 2 in all 4
+  policies. RL trails most after plate 1 (0.0285 at 96 wells), but its plate 1 choices account for only 0.0002 of
+  the final gap.
+- **The last plate on its own.** When rule v2's planner plans only the last plate of RL's campaigns, the score
+  rises by 0.0052 (0.0022 to 0.0085), for all 4 policies and in 68 of the 80 test lines. Swapping only the first
+  plate moves the final score by 0.0003 (-0.0005 to 0.0011).
+- **Which drugs.** On the last plate the 2 planners pick different drugs for about 40 of the 96 wells. RL spends
+  them on drugs with more plate-to-plate noise and stronger effects on other lines; rule v2's second readings and
+  first tests score better. That is an association, not a cause.
+
+Limits: the scaling run's, with 1 well budget (384 wells) and the 4 saved policies; the swap runs are diagnostics,
+not a new planner. [Method and rerun](where_rl_loses/README.md), [full results](where_rl_loses/RESULTS.md) (in
+percent there: 0.78 points = 0.0078).
+
 ## Run
 
 Python 3.12 with numpy and pandas. The comparison takes about 5 minutes on a laptop.
@@ -244,9 +281,16 @@ should finish sooner. The committed RL results were produced with Python 3.12.13
 ([details](scaling/README.md#run-it)): about 3 hours on the same laptop, most of it training 4 seeds to 16,384
 episodes.
 
+`bash where_rl_loses/run_all.sh` reruns the analysis of where RL loses, after the same 4 commands
+([details](where_rl_loses/README.md#run-it)): about 1.5 hours on the same laptop, with no training. Unlike the 2
+scripts above, it takes no output folder; its only argument is the number of worker processes for its 2 long
+replay steps (default 6). It rewrites the committed `where_rl_loses/out/*.json` and `where_rl_loses/RESULTS.md` in
+place, and a rerun should change only their wall-clock fields.
+
 ## Layout
 
-`pilot/` holds v0; the RL pilot is in `rl/` and the scaling run in `scaling/`.
+`pilot/` holds v0; the RL pilot is in `rl/`, the scaling run in `scaling/`, and the analysis of where RL loses in
+`where_rl_loses/`.
 
 - `pilot/fetch.py`, `pilot/prepare.py`: download the screen and build the replicate array
 - `pilot/env.py`: the campaign (plates A, B and C), what the agent sees, and the score
@@ -265,3 +309,6 @@ episodes.
 - `scaling/`: the scaling run. `scaling/frozen/` holds the test split and the analysis plan, frozen before any
   training; the rest is training, a staged freeze of the policies, plate-by-plate evaluation, the report, and the
   committed run in `scaling/out/` ([README](scaling/README.md))
+- `where_rl_loses/`: replays of rule v2 and the scaling run's saved policies with the 4 plates split between them,
+  the checks, the intervals, and the report built from them ([README](where_rl_loses/README.md),
+  [results](where_rl_loses/RESULTS.md))
