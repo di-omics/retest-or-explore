@@ -1,18 +1,21 @@
 # Where RL loses to rule v2
 
-At 384 wells the scaling run's RL policies (4 seeds, 16,384 training episodes) finish 0.78 percentage points of
-error cut behind rule v2's planner: 30.49% against 31.27% (the main README writes this gap as 0.0078). This folder
-finds where in a campaign that gap comes from. It replays rule v2's planner and the 4 saved policies on the scaling
-run's 240 test campaigns with each of the 4 plates planned by one or the other, in all 16 combinations, and splits
-the gap by plate.
+At 384 wells the scaling run's RL policies (4 seeds, 16,384 training episodes) score 0.78 percentage points below
+rule v2's planner: 30.49% against 31.27% (the main README writes this gap as 0.0078). This folder finds where in a
+campaign that gap comes from. It replays rule v2's planner and the 4 saved policies on the scaling run's 240 test
+campaigns with each of the 4 plates planned by one or the other, in all 16 combinations, and splits the gap by plate.
+A plate's part is the rise in the final score when rule v2's planner instead of RL plans that plate, averaged over
+every order of handing the 4 plates over (a Shapley split).
 
 Nothing is trained and no new data are used: the saved checkpoints (hashes checked against
 `scaling/out/frozen_policies.json`), the same campaigns and readings, and rule v2's estimator for every prediction,
-as in the scaling run, so only the choice of wells differs. Below, "rule v2" means rule v2's planner.
+as in the scaling run, so only the choice of wells differs. This analysis was not in the scaling run's frozen plan:
+it was designed after the scaling results, on the same 80 test lines, and its intervals are not adjusted for its many
+comparisons. Below, "rule v2" means rule v2's planner.
 
-**Result: RL loses in the endgame.** Plates 3 and 4 carry 0.67 of the 0.78 points (86%), plate 1 only 0.02. When
-rule v2 plans only the last plate of RL's campaigns, the score rises by 0.52 points (95% interval 0.22 to 0.85).
-Full results, tables and checks: [RESULTS.md](RESULTS.md). Scores here are in percent, as in the scaling run's
+**Result: RL loses in the endgame.** Plates 3 and 4 carry 0.67 of the 0.78 points (86% of the gap), plate 1 only
+0.02. When rule v2 plans only the last plate of RL's campaigns, the score rises by 0.52 points (95% interval 0.22 to
+0.85). Full results, tables and checks: [RESULTS.md](RESULTS.md). Scores here are in percent, as in the scaling run's
 [RESULTS.md](../scaling/out/results/RESULTS.md); the main README writes them as fractions (30.49% = 0.305).
 
 ## Run it
@@ -48,7 +51,7 @@ Numbered in the order they were written (step 6 became `report.py`); `run_all.sh
 ## Limits
 
 Those of the scaling run (1 public screen, replayed; 1 budget of 384 wells in 4 plates; 1 small network), with the 4
-saved policies at 16,384 episodes only. This analysis was not in the scaling run's frozen plan: it was designed
-after the scaling results, on the same 80 test lines, and its intervals are not adjusted for its many comparisons.
-The estimator was built together with rule v2. The swap runs are diagnostics, not a new planner, and the split by drug
-is an attribution, not a causal one.
+saved policies at 16,384 episodes only. As noted above, the analysis was designed after the scaling results, and its
+intervals are not adjusted for its many comparisons. The estimator was built together with rule v2, so it may favour
+rule v2. The swap runs are diagnostics, not a new planner, and the split by drug is an attribution, not a causal
+split.

@@ -14,10 +14,10 @@ repeating the measurement or testing something new?
 | [v0](#results): 1 fixed baseline and 1 coding agent's rules, on 20 held-out cell lines | The agent's revised rule scored 0.216, against 0.154 for the fixed baseline. |
 | [RL pilot](#rl-pilot): a small policy trained to 4,096 episodes, scored on 60 new lines | 0.305: just above the fixed baseline (0.298), below the agent's rule v2 planner (0.316). |
 | [Scaling RL](#scaling-rl): the pilot's policy design, retrained from scratch (4 seeds, 275 training lines) up to 16,384 episodes, scored on 80 lines never used for testing before | 0.305, up from 0.299 at 4,096 episodes in the same runs and still rising; above never retest (0.282) and the fixed baseline (0.293), below rule v2's planner (0.313). |
-| [Where RL loses](#where-rl-loses): rule v2's planner and the scaling run's 4 RL policies at 16,384 episodes, replayed on its 80 test lines with each campaign's 4 plates of 96 wells split between them (no training, no new data) | Most of RL's 0.0078 gap to rule v2's planner comes late: 0.0067 from plates 3 and 4, 0.0002 from plate 1. |
+| [Where RL loses](#where-rl-loses): rule v2's planner and the scaling run's 4 RL policies at 16,384 episodes, replayed on its 80 test lines with each campaign's 4 plates of 96 wells split between them (no training, no new data) | RL's choices on plates 3 and 4 account for 0.0067 of its final 0.0078 gap to rule v2's planner, those on plates 1 and 2 for 0.0011. |
 
 The first 3 parts use different test lines and priors, so compare scores within a part, not across parts. The last
-part reuses the scaling run's campaigns and splits its gap.
+part, designed after the scaling results, reuses the scaling run's campaigns and splits its gap.
 
 v0 is a small replay benchmark for that choice: 1 dataset, 1 fixed baseline, 1 agent run. The RL pilot and the
 scaling run came later and are not part of v0; they train a small policy for the same choice on the same data. The
@@ -245,12 +245,13 @@ every order of handing the 4 plates over (a Shapley split). The parts add up to 
 - **Most of the gap comes from plates 3 and 4:** 0.0067 (0.0039 to 0.0096), more than from plates 1 and 2 in all 4
   policies. RL trails most after plate 1 (0.0285 at 96 wells), but its plate 1 choices account for only 0.0002 of
   the final gap.
-- **The last plate on its own.** When rule v2's planner plans only the last plate of RL's campaigns, the score
-  rises by 0.0052 (0.0022 to 0.0085), for all 4 policies and in 68 of the 80 test lines. Swapping only the first
-  plate moves the final score by 0.0003 (-0.0005 to 0.0011).
-- **Which drugs.** On the last plate the 2 planners pick different drugs for about 40 of the 96 wells. RL spends
-  them on drugs with more plate-to-plate noise and stronger effects on other lines; rule v2's second readings and
-  first tests score better. That is an association, not a cause.
+- **The last plate on its own.** When rule v2's planner plans only the last plate of RL's campaigns, the score rises
+  by 0.0052 (0.0022 to 0.0085), for all 4 policies and in 68 of the 80 test lines. After rule v2's first 3 plates,
+  the same swap is worth 0.0034 (0.0016 to 0.0053); the table's 0.0040 for plate 4 averages over every order of
+  handing the plates over. Swapping only RL's first plate moves the final score by 0.0003 (-0.0005 to 0.0011).
+- **Which drugs.** On the last plate of RL's campaigns the 2 planners pick different drugs for about 40 of the 96
+  wells. RL spends them on drugs with more plate-to-plate noise and stronger effects on other lines; rule v2's
+  repeats and new tests add more to the score. That is an association, not a cause.
 
 Limits: the scaling run's, with 1 well budget (384 wells) and the 4 saved policies; the swap runs are diagnostics,
 not a new planner. [Method and rerun](where_rl_loses/README.md), [full results](where_rl_loses/RESULTS.md) (in

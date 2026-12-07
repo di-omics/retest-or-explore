@@ -114,7 +114,8 @@ md.append(para(f"""**RL loses to rule v2 in the endgame: most of the gap comes f
 plate ({f2(V[0] - R[0])} points), but its first-plate choices account for only {f2(sh[0]['points'])} points of the final
 gap."""))
 md.append(para(f"""On the last plate the 2 planners pick different drugs for about {diff_wells:.0f} of the 96 wells.
-The gap sits in drugs rule v2 uses there and RL does not: second readings ({sg(act(lr, "rule v2 repeat / RL none"))}
+After RL's 3 plates, the {f2(lr['gap_points'])}-point last-plate gap sits in drugs rule v2 uses there and RL does
+not: second readings ({sg(act(lr, "rule v2 repeat / RL none"))}
 points) and first tests ({sg(act(lr, "rule v2 first test / RL none"))}), partly offset by RL's own picks
 ({sg(rl_offset)}), plus {sg(neither)} on drugs neither planner reads there (the estimator refits on every reading).
 RL's picks run to drugs with more plate-to-plate noise and stronger effects on other lines."""))
@@ -141,7 +142,7 @@ rows.append(["Plates 1 and 2", f2(sh12["points"]), ci(sh12["ci95"]), f"{100 * sh
 rows.append(["Plates 3 and 4", f2(sh34["points"]), ci(sh34["ci95"]), f"{100 * sh34['points'] / gap:.0f}%",
              pol(sh34["per_policy"])])
 rows.append(["All 4 plates: the gap", f2(gap), ci(g["ci95"]), "100%", pol(g["per_policy"])])
-md.append("## 1. What each plate's decisions are worth")
+md.append("## 1. Each plate's part of the gap")
 md.append(para(f"""Each plate's part of the {f2(gap)}-point gap: the rise in the final score when rule v2 instead of
 RL plans that plate, averaged over all 24 orders in which the 4 plates could be handed from RL to rule v2 one at a
 time (a Shapley split, computed from all 16 assignments in section 3). The 4 parts add up to the gap."""))
@@ -314,8 +315,9 @@ md.append("\n".join([
       3 and 4 shares in section 1 should move toward 0. Such a run should be scored on new test lines, since this
       analysis has looked at these 80 in detail."""),
     "- " + para("""For a lab in the loop: in this replay the end of a campaign is where the choice of what to read
-      again, or read for the first time, matters most. Acting on that in a real lab needs quick re-tests of chosen
-      drugs (cherry-picked plates) and a model that values each well; the replay assumes both.""")]))
+      again, or read for the first time, matters most for RL's final gap to rule v2. Acting on that in a real lab
+      needs quick re-tests of chosen drugs (cherry-picked plates) and a model that values each well; the replay
+      assumes both.""")]))
 
 # How it was checked
 h = s4["hybrid_rerun"]
@@ -338,7 +340,7 @@ md.append("\n".join([
       the intervals are not adjusted for the many comparisons made here."""),
     "- " + para("""Limits: 1 public screen (PRISM 19Q4, replayed: readings come from 3 replicate plates, nothing is
       measured anew), 1 budget (384 wells in 4 plates), 4 trained policies. The estimator was built together with
-      rule v2. The swap runs are diagnostics, not a new planner.""")]))
+      rule v2, so it may favour rule v2. The swap runs are diagnostics, not a new planner.""")]))
 
 doc = "\n\n".join(md) + "\n"
 bad = [(i, c) for i, c in enumerate(doc) if ord(c) > 126 or (ord(c) < 32 and c != "\n")]
