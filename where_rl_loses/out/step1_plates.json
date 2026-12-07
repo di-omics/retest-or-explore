@@ -1,0 +1,242 @@
+{
+ "campaigns": 240,
+ "lines": 80,
+ "by_plate": [
+  {
+   "plate": 1,
+   "wells": 96,
+   "cut_v2": 0.22466588380832464,
+   "cut_rl": 0.19620885071518546,
+   "gap_points": 2.8457033093139126,
+   "repeats_v2": 0.0,
+   "repeats_rl": 0.0
+  },
+  {
+   "plate": 2,
+   "wells": 192,
+   "cut_v2": 0.2624164744702361,
+   "cut_rl": 0.24614874042752533,
+   "gap_points": 1.626773404271071,
+   "repeats_v2": 0.0,
+   "repeats_rl": 34.184375
+  },
+  {
+   "plate": 3,
+   "wells": 288,
+   "cut_v2": 0.2957270299332275,
+   "cut_rl": 0.2827220321029361,
+   "gap_points": 1.3004997830291412,
+   "repeats_v2": 71.65,
+   "repeats_rl": 80.84270833333333
+  },
+  {
+   "plate": 4,
+   "wells": 384,
+   "cut_v2": 0.31268874777827593,
+   "cut_rl": 0.30485950439195353,
+   "gap_points": 0.7829243386322388,
+   "repeats_v2": 156.1625,
+   "repeats_rl": 141.28229166666668
+  }
+ ],
+ "gap_384_points": 0.782924338632246,
+ "campaigns_rl_worse": 182,
+ "share_of_gap_from_worst_10pct_campaigns": 0.4712931276726485,
+ "share_of_gap_from_worst_25pct_campaigns": 0.8463149885074475,
+ "lines_rl_worse": 62,
+ "share_of_gap_from_worst_8_lines": 0.2955964656914917,
+ "worst_lines": [
+  [
+   "ACH-000892",
+   "NCIH1563_LUNG",
+   0.033
+  ],
+  [
+   "ACH-000866",
+   "NCIH1048_LUNG",
+   0.031
+  ],
+  [
+   "ACH-000030",
+   "PC14_LUNG",
+   0.03
+  ],
+  [
+   "ACH-000810",
+   "SKMEL30_SKIN",
+   0.029
+  ],
+  [
+   "ACH-000102",
+   "GMS10_CENTRAL_NERVOUS_SYSTEM",
+   0.028
+  ],
+  [
+   "ACH-000211",
+   "DAOY_CENTRAL_NERVOUS_SYSTEM",
+   0.028
+  ],
+  [
+   "ACH-000279",
+   "EWS502_BONE",
+   0.027
+  ],
+  [
+   "ACH-000661",
+   "WM1799_SKIN",
+   0.025
+  ]
+ ],
+ "best_lines": [
+  [
+   "ACH-000015",
+   "NCIH1581_LUNG",
+   -0.007
+  ],
+  [
+   "ACH-000389",
+   "H4_CENTRAL_NERVOUS_SYSTEM",
+   -0.008
+  ],
+  [
+   "ACH-000305",
+   "ECGI10_OESOPHAGUS",
+   -0.009
+  ],
+  [
+   "ACH-000252",
+   "LS1034_LARGE_INTESTINE",
+   -0.017
+  ],
+  [
+   "ACH-000108",
+   "KP3_PANCREAS",
+   -0.025
+  ]
+ ],
+ "plate1_campaigns_rl_worse": 161,
+ "plate4_campaigns_rl_worse": 182,
+ "corr_campaign_gap_plate1_vs_384": 0.07723454614564541,
+ "gap_384_by_seed": [
+  0.8701358197592113,
+  1.1985964245619547,
+  0.41628843937620763,
+  0.646676670831609
+ ],
+ "mean_corr_between_seeds": 0.5394922417986853,
+ "by_tissue": [
+  [
+   "LUNG",
+   18,
+   0.188
+  ],
+  [
+   "SKIN",
+   7,
+   0.122
+  ],
+  [
+   "BONE",
+   5,
+   0.089
+  ],
+  [
+   "STOMACH",
+   5,
+   0.083
+  ],
+  [
+   "CENTRAL_NERVOUS_SYSTEM",
+   6,
+   0.059
+  ],
+  [
+   "PROSTATE",
+   3,
+   0.038
+  ],
+  [
+   "SOFT_TISSUE",
+   4,
+   0.035
+  ],
+  [
+   "PLEURA",
+   2,
+   0.034
+  ],
+  [
+   "OVARY",
+   5,
+   0.033
+  ],
+  [
+   "ENDOMETRIUM",
+   3,
+   0.026
+  ],
+  [
+   "LIVER",
+   3,
+   0.021
+  ],
+  [
+   "PANCREAS",
+   3,
+   0.015
+  ],
+  [
+   "KIDNEY",
+   3,
+   0.012
+  ],
+  [
+   "BREAST",
+   3,
+   0.01
+  ],
+  [
+   "THYROID",
+   2,
+   0.009
+  ],
+  [
+   "LARGE_INTESTINE",
+   3,
+   0.009
+  ],
+  [
+   "ENGINEERED",
+   1,
+   0.005
+  ],
+  [
+   "OESOPHAGUS",
+   4,
+   -0.005
+  ]
+ ],
+ "gap_by_prior_error_tercile": [
+  {
+   "tercile": 0,
+   "campaigns": 80,
+   "gap_points": 0.13311458172101315,
+   "cut_v2": 0.23846476870913003,
+   "cut_rl": 0.23300930019482258
+  },
+  {
+   "tercile": 1,
+   "campaigns": 80,
+   "gap_points": 0.3655919062973882,
+   "cut_v2": 0.2855198673889181,
+   "cut_rl": 0.27375356777343984
+  },
+  {
+   "tercile": 2,
+   "campaigns": 80,
+   "gap_points": 0.28421785061384464,
+   "cut_v2": 0.37231879831439696,
+   "cut_rl": 0.3659359949063713
+  }
+ ]
+}

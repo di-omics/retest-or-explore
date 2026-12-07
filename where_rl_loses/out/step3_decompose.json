@@ -1,0 +1,337 @@
+{
+ "hybrids_error_cut_by_plate": {
+  "VVVV": [
+   22.466588,
+   26.241647,
+   29.572703,
+   31.268875
+  ],
+  "RRRR": [
+   19.620885,
+   24.614874,
+   28.272203,
+   30.48595
+  ],
+  "VRRR": [
+   22.466588,
+   25.991233,
+   28.626897,
+   30.512931
+  ],
+  "RVVV": [
+   19.620885,
+   26.153699,
+   29.529702,
+   31.239015
+  ],
+  "VVRR": [
+   22.466588,
+   26.241647,
+   29.019387,
+   30.65683
+  ],
+  "RRVV": [
+   19.620885,
+   24.614874,
+   29.353144,
+   31.203126
+  ],
+  "VVVR": [
+   22.466588,
+   26.241647,
+   29.572703,
+   30.926579
+  ],
+  "RRRV": [
+   19.620885,
+   24.614874,
+   28.272203,
+   31.003283
+  ]
+ },
+ "hybrid_differences_384_wells": {
+  "rule_v2_minus_rl": [
+   0.782924,
+   0.596499,
+   0.975936
+  ],
+  "VRRR_minus_RRRR (rule v2 plans plate 1 only)": [
+   0.026981,
+   -0.01934,
+   0.077784
+  ],
+  "VVVV_minus_RVVV (RL plans plate 1 only)": [
+   0.02986,
+   -0.016659,
+   0.07313
+  ],
+  "VVVV_minus_VRRR (RL plans plates 2-4)": [
+   0.755943,
+   0.575096,
+   0.936324
+  ],
+  "RVVV_minus_RRRR (rule v2 plans plates 2-4 after RL's plate 1)": [
+   0.753064,
+   0.569111,
+   0.942892
+  ],
+  "VVVV_minus_VVRR (RL plans plates 3-4)": [
+   0.612045,
+   0.447522,
+   0.786148
+  ],
+  "VVVV_minus_VVVR (RL plans plate 4)": [
+   0.342295,
+   0.187062,
+   0.50866
+  ]
+ },
+ "rl_seeds_384_wells": {
+  "rl0-rl0-rl0-rl0": 30.398739,
+  "rl1-rl1-rl1-rl1": 30.070278,
+  "rl2-rl2-rl2-rl2": 30.852586,
+  "rl3-rl3-rl3-rl3": 30.622198
+ },
+ "hybrid_by_seed_384_wells": {
+  "VRRR": {
+   "v2-rl0-rl0-rl0": 30.426561,
+   "v2-rl1-rl1-rl1": 30.134652,
+   "v2-rl2-rl2-rl2": 30.904718,
+   "v2-rl3-rl3-rl3": 30.585795
+  },
+  "RVVV": {
+   "rl0-v2-v2-v2": 31.222155,
+   "rl1-v2-v2-v2": 31.22328,
+   "rl2-v2-v2-v2": 31.254158,
+   "rl3-v2-v2-v2": 31.256466
+  },
+  "VVRR": {
+   "v2-v2-rl0-rl0": 30.525228,
+   "v2-v2-rl1-rl1": 30.572502,
+   "v2-v2-rl2-rl2": 30.886528,
+   "v2-v2-rl3-rl3": 30.643062
+  },
+  "VVVR": {
+   "v2-v2-v2-rl0": 30.96478,
+   "v2-v2-v2-rl1": 30.917179,
+   "v2-v2-v2-rl2": 31.008519,
+   "v2-v2-v2-rl3": 30.815841
+  },
+  "RRVV": {
+   "rl0-rl0-v2-v2": 31.239248,
+   "rl1-rl1-v2-v2": 31.188783,
+   "rl2-rl2-v2-v2": 31.201978,
+   "rl3-rl3-v2-v2": 31.182496
+  },
+  "RRRV": {
+   "rl0-rl0-rl0-v2": 30.899231,
+   "rl1-rl1-rl1-v2": 31.048242,
+   "rl2-rl2-rl2-v2": 31.042226,
+   "rl3-rl3-rl3-v2": 31.023436
+  }
+ },
+ "gap_by_drug_status": {
+  "plate 1 (96 wells)": {
+   "rule v2 0 / RL 0": {
+    "gap_points": 2.11955,
+    "drugs_per_campaign": 265.771875
+   },
+   "rule v2 0 / RL 1": {
+    "gap_points": -0.956876,
+    "drugs_per_campaign": 22.228125
+   },
+   "rule v2 1 / RL 0": {
+    "gap_points": 1.74811,
+    "drugs_per_campaign": 22.228125
+   },
+   "rule v2 1 / RL 1": {
+    "gap_points": -0.065081,
+    "drugs_per_campaign": 73.771875
+   }
+  },
+  "plate 2 (192 wells)": {
+   "rule v2 0 / RL 0": {
+    "gap_points": 1.457246,
+    "drugs_per_campaign": 176.733333
+   },
+   "rule v2 0 / RL 1": {
+    "gap_points": -0.122934,
+    "drugs_per_campaign": 15.175
+   },
+   "rule v2 1 / RL 0": {
+    "gap_points": 1.913095,
+    "drugs_per_campaign": 49.451042
+   },
+   "rule v2 1 / RL 1": {
+    "gap_points": -0.357476,
+    "drugs_per_campaign": 108.45625
+   },
+   "rule v2 1 / RL 2": {
+    "gap_points": -1.260686,
+    "drugs_per_campaign": 34.092708
+   },
+   "rule v2 0 / RL 2": {
+    "gap_points": -0.002471,
+    "drugs_per_campaign": 0.091667
+   }
+  },
+  "plate 3 (288 wells)": {
+   "rule v2 0 / RL 0": {
+    "gap_points": 0.625878,
+    "drugs_per_campaign": 144.373958
+   },
+   "rule v2 0 / RL 1": {
+    "gap_points": -0.169836,
+    "drugs_per_campaign": 21.114583
+   },
+   "rule v2 0 / RL 2": {
+    "gap_points": -0.053919,
+    "drugs_per_campaign": 2.161458
+   },
+   "rule v2 1 / RL 0": {
+    "gap_points": 0.741437,
+    "drugs_per_campaign": 31.30625
+   },
+   "rule v2 1 / RL 1": {
+    "gap_points": -0.01503,
+    "drugs_per_campaign": 83.96875
+   },
+   "rule v2 1 / RL 2": {
+    "gap_points": -0.511915,
+    "drugs_per_campaign": 29.425
+   },
+   "rule v2 2 / RL 0": {
+    "gap_points": 0.192259,
+    "drugs_per_campaign": 1.1625
+   },
+   "rule v2 2 / RL 1": {
+    "gap_points": 0.504931,
+    "drugs_per_campaign": 21.23125
+   },
+   "rule v2 2 / RL 2": {
+    "gap_points": -0.013304,
+    "drugs_per_campaign": 49.25625
+   }
+  },
+  "plate 4 (384 wells)": {
+   "rule v2 0 / RL 0": {
+    "gap_points": 0.216063,
+    "drugs_per_campaign": 125.885417
+   },
+   "rule v2 0 / RL 1": {
+    "gap_points": -0.13693,
+    "drugs_per_campaign": 22.630208
+   },
+   "rule v2 0 / RL 2": {
+    "gap_points": -0.070236,
+    "drugs_per_campaign": 7.646875
+   },
+   "rule v2 1 / RL 0": {
+    "gap_points": 0.204413,
+    "drugs_per_campaign": 12.614583
+   },
+   "rule v2 1 / RL 1": {
+    "gap_points": -0.011252,
+    "drugs_per_campaign": 38.422917
+   },
+   "rule v2 1 / RL 2": {
+    "gap_points": -0.213602,
+    "drugs_per_campaign": 20.6375
+   },
+   "rule v2 2 / RL 0": {
+    "gap_points": 0.197064,
+    "drugs_per_campaign": 2.782292
+   },
+   "rule v2 2 / RL 1": {
+    "gap_points": 0.59278,
+    "drugs_per_campaign": 40.382292
+   },
+   "rule v2 2 / RL 2": {
+    "gap_points": 0.004623,
+    "drugs_per_campaign": 112.997917
+   }
+  }
+ },
+ "first_plate_picks_mean": {
+  "prior_effect": {
+   "all_drugs": -1.079692,
+   "rule_v2_first_plate": -1.496524,
+   "rl_first_plate": -1.079036
+  },
+  "between_line_sd": {
+   "all_drugs": 0.805341,
+   "rule_v2_first_plate": 1.149432,
+   "rl_first_plate": 1.157751
+  },
+  "plate_noise_sd": {
+   "all_drugs": 0.78603,
+   "rule_v2_first_plate": 0.877229,
+   "rl_first_plate": 0.878715
+  },
+  "rule_v2_effect_var_over_noise_var": {
+   "all_drugs": 0.696823,
+   "rule_v2_first_plate": 1.456367,
+   "rl_first_plate": 1.39876
+  },
+  "rule_v2_value_of_first_test": {
+   "all_drugs": 0.210671,
+   "rule_v2_first_plate": 0.557297,
+   "rl_first_plate": 0.513047
+  },
+  "prior_error_sq_on_plate_C": {
+   "all_drugs": 1.207057,
+   "rule_v2_first_plate": 1.903303,
+   "rl_first_plate": 1.938577
+  },
+  "first_reading_surprise_abs_z": {
+   "all_drugs": 1.060902,
+   "rule_v2_first_plate": 1.277579,
+   "rl_first_plate": 1.293667
+  }
+ },
+ "first_plate_overlap_drugs_of_96": 73.771875,
+ "first_plate_overlap_by_seed": [
+  66.270833,
+  74.104167,
+  75.629167,
+  79.083333
+ ],
+ "first_plate_value_share_rl_over_v2": 0.9206,
+ "first_plate_rank_corr_rl_score_vs_v2_value": 0.894,
+ "first_plate_rl_picks_in_v2_ranking": {
+  "share_in_v2_top96": 0.765885,
+  "share_in_v2_top192": 0.987348,
+  "share_below_v2_rank288": 0.0
+ },
+ "repeats": {
+  "rule_v2": {
+   "repeats_on_plate": [
+    0.0,
+    0.0,
+    71.65,
+    84.5125
+   ],
+   "drugs_tested_by_384": 227.8375,
+   "drugs_repeated_by_384": 156.1625,
+   "repeated_drugs_mean_abs_z_first_reading": 1.355145
+  },
+  "rl": {
+   "repeats_on_plate": [
+    0.0,
+    34.184375,
+    46.658333,
+    60.439583
+   ],
+   "drugs_tested_by_384": 242.717708,
+   "drugs_repeated_by_384": 141.282292,
+   "repeated_drugs_mean_abs_z_first_reading": 1.378345
+  }
+ },
+ "share_of_drugs_with_same_tested_status_at_384": 0.881057,
+ "same_tested_status_by_seed": [
+  0.895605,
+  0.865007,
+  0.86926,
+  0.894358
+ ]
+}

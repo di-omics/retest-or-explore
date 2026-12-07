@@ -1,0 +1,26 @@
+{
+ "campaigns": 240,
+ "kinds": [
+  "VRVV",
+  "VRVR",
+  "VRRV",
+  "VVRV",
+  "RVRR",
+  "RVRV",
+  "RVVR",
+  "RRVR"
+ ],
+ "wall_seconds": 2246,
+ "predict_calls": 17435,
+ "v2_plan_calls": 8080,
+ "error_cut_384_by_kind": {
+  "VRVV": 31.15788,
+  "VRVR": 30.953191,
+  "VRRV": 31.048651,
+  "VVRV": 31.081148,
+  "RVRR": 30.649618,
+  "RVRV": 31.052571,
+  "RVVR": 30.917094,
+  "RRVR": 30.906869
+ }
+}

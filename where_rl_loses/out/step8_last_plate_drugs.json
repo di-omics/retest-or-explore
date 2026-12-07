@@ -1,0 +1,315 @@
+{
+ "after rule v2's 3 plates": {
+  "rule v2 repeats, RL does not": {
+   "drugs_per_campaign": 38.625,
+   "plate_noise_sd": 0.715405,
+   "between_line_sd": 0.875586,
+   "effect_over_noise_variance": 1.068099,
+   "first_reading_abs_z": 0.900865,
+   "first_reading_minus_prior": 0.266354,
+   "abs_first_minus_held_out_C": 0.722406,
+   "prior_effect": -0.775955,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.750303,
+     0.660934,
+     0.707703,
+     0.742681
+    ],
+    "first_reading_abs_z": [
+     1.093936,
+     0.936968,
+     0.958728,
+     0.613829
+    ],
+    "prior_effect": [
+     -0.863468,
+     -0.670077,
+     -0.737862,
+     -0.832413
+    ]
+   }
+  },
+  "RL repeats, rule v2 does not": {
+   "drugs_per_campaign": 16.486458,
+   "plate_noise_sd": 0.922254,
+   "between_line_sd": 0.951354,
+   "effect_over_noise_variance": 0.72484,
+   "first_reading_abs_z": 1.154942,
+   "first_reading_minus_prior": -0.329256,
+   "abs_first_minus_held_out_C": 0.931154,
+   "prior_effect": -1.726932,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.824619,
+     0.952945,
+     1.02652,
+     0.884933
+    ],
+    "first_reading_abs_z": [
+     0.948667,
+     1.025317,
+     1.176031,
+     1.469754
+    ],
+    "prior_effect": [
+     -1.384011,
+     -1.729424,
+     -2.152802,
+     -1.641491
+    ]
+   }
+  },
+  "both repeat": {
+   "drugs_per_campaign": 45.8875,
+   "plate_noise_sd": 0.850221,
+   "between_line_sd": 1.002846,
+   "effect_over_noise_variance": 1.04711,
+   "first_reading_abs_z": 1.247418,
+   "first_reading_minus_prior": -0.251262,
+   "abs_first_minus_held_out_C": 0.899137,
+   "prior_effect": -1.234754,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.813517,
+     0.849658,
+     0.905574,
+     0.832134
+    ],
+    "first_reading_abs_z": [
+     1.064042,
+     1.144263,
+     1.249287,
+     1.532082
+    ],
+    "prior_effect": [
+     -1.123406,
+     -1.186983,
+     -1.428951,
+     -1.199676
+    ]
+   }
+  },
+  "rule v2 first test, RL none": {
+   "drugs_per_campaign": 3.585417,
+   "plate_noise_sd": 0.7388,
+   "between_line_sd": 0.65319,
+   "effect_over_noise_variance": 0.298003,
+   "first_reading_abs_z": 0.941168,
+   "first_reading_minus_prior": -0.034272,
+   "abs_first_minus_held_out_C": 0.731643,
+   "prior_effect": -1.081822,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.840036,
+     0.808494,
+     0.664128,
+     0.642544
+    ],
+    "first_reading_abs_z": [
+     0.955392,
+     0.946086,
+     0.914426,
+     0.94877
+    ],
+    "prior_effect": [
+     -1.44682,
+     -1.360156,
+     -0.895259,
+     -0.625052
+    ]
+   }
+  },
+  "RL first test, rule v2 none": {
+   "drugs_per_campaign": 25.723958,
+   "plate_noise_sd": 1.156075,
+   "between_line_sd": 0.964393,
+   "effect_over_noise_variance": 0.290934,
+   "first_reading_abs_z": 0.913074,
+   "first_reading_minus_prior": 0.050931,
+   "abs_first_minus_held_out_C": 1.225314,
+   "prior_effect": -2.637496,
+   "by_seed": {
+    "plate_noise_sd": [
+     1.203309,
+     1.220824,
+     1.042235,
+     1.15793
+    ],
+    "first_reading_abs_z": [
+     0.912155,
+     0.925597,
+     0.912979,
+     0.901565
+    ],
+    "prior_effect": [
+     -2.795344,
+     -2.855314,
+     -2.164213,
+     -2.735113
+    ]
+   }
+  }
+ },
+ "after RL's 3 plates": {
+  "rule v2 repeats, RL does not": {
+   "drugs_per_campaign": 26.928125,
+   "plate_noise_sd": 0.752565,
+   "between_line_sd": 0.941647,
+   "effect_over_noise_variance": 1.178531,
+   "first_reading_abs_z": 0.940555,
+   "first_reading_minus_prior": 0.383838,
+   "abs_first_minus_held_out_C": 0.781782,
+   "prior_effect": -0.907768,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.748051,
+     0.751559,
+     0.739856,
+     0.770796
+    ],
+    "first_reading_abs_z": [
+     1.652736,
+     0.57752,
+     1.01124,
+     0.520724
+    ],
+    "prior_effect": [
+     -0.718397,
+     -1.211538,
+     -0.817189,
+     -0.883948
+    ]
+   }
+  },
+  "RL repeats, rule v2 does not": {
+   "drugs_per_campaign": 23.486458,
+   "plate_noise_sd": 1.0282,
+   "between_line_sd": 0.993493,
+   "effect_over_noise_variance": 0.618745,
+   "first_reading_abs_z": 1.035279,
+   "first_reading_minus_prior": -0.067736,
+   "abs_first_minus_held_out_C": 1.037137,
+   "prior_effect": -2.160438,
+   "by_seed": {
+    "plate_noise_sd": [
+     1.030434,
+     0.996218,
+     1.061549,
+     1.024598
+    ],
+    "first_reading_abs_z": [
+     0.774287,
+     0.907948,
+     1.166891,
+     1.291991
+    ],
+    "prior_effect": [
+     -2.104978,
+     -2.036041,
+     -2.232361,
+     -2.268371
+    ]
+   }
+  },
+  "both repeat": {
+   "drugs_per_campaign": 36.953125,
+   "plate_noise_sd": 0.856318,
+   "between_line_sd": 1.035321,
+   "effect_over_noise_variance": 1.107884,
+   "first_reading_abs_z": 1.212411,
+   "first_reading_minus_prior": 0.144276,
+   "abs_first_minus_held_out_C": 0.925047,
+   "prior_effect": -1.307598,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.93025,
+     0.769706,
+     0.876309,
+     0.849006
+    ],
+    "first_reading_abs_z": [
+     1.200893,
+     1.206198,
+     1.212041,
+     1.230512
+    ],
+    "prior_effect": [
+     -1.665804,
+     -1.07399,
+     -1.307869,
+     -1.182727
+    ]
+   }
+  },
+  "rule v2 first test, RL none": {
+   "drugs_per_campaign": 12.73125,
+   "plate_noise_sd": 0.578567,
+   "between_line_sd": 0.622669,
+   "effect_over_noise_variance": 0.596351,
+   "first_reading_abs_z": 1.090146,
+   "first_reading_minus_prior": 0.006722,
+   "abs_first_minus_held_out_C": 0.62704,
+   "prior_effect": -0.336613,
+   "by_seed": {
+    "plate_noise_sd": [
+     0.585799,
+     0.593313,
+     0.581707,
+     0.553447
+    ],
+    "first_reading_abs_z": [
+     1.090929,
+     1.074739,
+     1.119339,
+     1.075579
+    ],
+    "prior_effect": [
+     -0.437745,
+     -0.417375,
+     -0.291394,
+     -0.19994
+    ]
+   }
+  },
+  "RL first test, rule v2 none": {
+   "drugs_per_campaign": 16.172917,
+   "plate_noise_sd": 1.003216,
+   "between_line_sd": 0.83953,
+   "effect_over_noise_variance": 0.317514,
+   "first_reading_abs_z": 0.925612,
+   "first_reading_minus_prior": -0.060419,
+   "abs_first_minus_held_out_C": 1.053972,
+   "prior_effect": -2.1775,
+   "by_seed": {
+    "plate_noise_sd": [
+     1.150497,
+     1.104835,
+     0.809171,
+     0.948359
+    ],
+    "first_reading_abs_z": [
+     0.915097,
+     0.912436,
+     0.932278,
+     0.942635
+    ],
+    "prior_effect": [
+     -3.039514,
+     -2.680315,
+     -1.121553,
+     -1.868617
+    ]
+   }
+  }
+ },
+ "all drugs": {
+  "plate_noise_sd": 0.78603,
+  "between_line_sd": 0.805341,
+  "effect_over_noise_variance": 0.696823,
+  "first_reading_abs_z": 1.060902,
+  "first_reading_minus_prior": -0.029431,
+  "abs_first_minus_held_out_C": 0.83386,
+  "prior_effect": -1.079692
+ }
+}

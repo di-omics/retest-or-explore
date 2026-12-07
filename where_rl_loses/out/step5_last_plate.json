@@ -1,0 +1,186 @@
+{
+ "handover_rl_takes_over": {
+  "VVVV -> VVVR": {
+   "change_points": -0.342,
+   "ci95": [
+    -0.509,
+    -0.187
+   ],
+   "lines_better": 27
+  },
+  "VVVR -> VVRR": {
+   "change_points": -0.27,
+   "ci95": [
+    -0.394,
+    -0.141
+   ],
+   "lines_better": 24
+  },
+  "VVRR -> VRRR": {
+   "change_points": -0.144,
+   "ci95": [
+    -0.208,
+    -0.083
+   ],
+   "lines_better": 24
+  },
+  "VRRR -> RRRR": {
+   "change_points": -0.027,
+   "ci95": [
+    -0.078,
+    0.019
+   ],
+   "lines_better": 38
+  }
+ },
+ "handover_rule_v2_takes_over": {
+  "RRRR -> RRRV": {
+   "change_points": 0.517,
+   "ci95": [
+    0.378,
+    0.663
+   ],
+   "lines_better": 68
+  },
+  "RRRV -> RRVV": {
+   "change_points": 0.2,
+   "ci95": [
+    0.099,
+    0.31
+   ],
+   "lines_better": 55
+  },
+  "RRVV -> RVVV": {
+   "change_points": 0.036,
+   "ci95": [
+    -0.052,
+    0.12
+   ],
+   "lines_better": 45
+  },
+  "RVVV -> VVVV": {
+   "change_points": 0.03,
+   "ci95": [
+    -0.017,
+    0.073
+   ],
+   "lines_better": 45
+  }
+ },
+ "last_plate": {
+  "after rule v2's 3 plates": {
+   "gap_points": 0.342,
+   "plate4_rule_v2": {
+    "repeats": 84.5,
+    "first_tests": 11.5
+   },
+   "plate4_rl": {
+    "repeats": 62.4,
+    "first_tests": 33.6
+   },
+   "plate4_same_drug_same_action": 53.8,
+   "gap_by_plate4_action": {
+    "rule v2 repeat / RL none": {
+     "gap_points": 0.454,
+     "drugs_per_campaign": 38.6
+    },
+    "rule v2 none / RL repeat": {
+     "gap_points": -0.126,
+     "drugs_per_campaign": 16.5
+    },
+    "rule v2 none / RL first test": {
+     "gap_points": -0.114,
+     "drugs_per_campaign": 25.7
+    },
+    "rule v2 none / RL none": {
+     "gap_points": 0.09,
+     "drugs_per_campaign": 245.8
+    },
+    "rule v2 first test / RL none": {
+     "gap_points": 0.06,
+     "drugs_per_campaign": 3.6
+    },
+    "rule v2 repeat / RL repeat": {
+     "gap_points": -0.014,
+     "drugs_per_campaign": 45.9
+    },
+    "rule v2 first test / RL first test": {
+     "gap_points": -0.008,
+     "drugs_per_campaign": 7.9
+    }
+   },
+   "chosen_drugs": {
+    "rule_new_value0": 0.1074,
+    "rl_new_value0": 0.1157,
+    "rule_new_between_line_sd": 0.8983,
+    "rl_new_between_line_sd": 0.973,
+    "rule_repeat_abs_z": 1.0762,
+    "rl_repeat_abs_z": 1.2231,
+    "untested_after_3_value0": 0.0366
+   }
+  },
+  "after RL's 3 plates": {
+   "gap_points": 0.517,
+   "plate4_rule_v2": {
+    "repeats": 63.9,
+    "first_tests": 32.1
+   },
+   "plate4_rl": {
+    "repeats": 60.4,
+    "first_tests": 35.6
+   },
+   "plate4_same_drug_same_action": 56.3,
+   "gap_by_plate4_action": {
+    "rule v2 repeat / RL none": {
+     "gap_points": 0.397,
+     "drugs_per_campaign": 26.9
+    },
+    "rule v2 first test / RL none": {
+     "gap_points": 0.309,
+     "drugs_per_campaign": 12.7
+    },
+    "rule v2 none / RL repeat": {
+     "gap_points": -0.188,
+     "drugs_per_campaign": 23.5
+    },
+    "rule v2 none / RL first test": {
+     "gap_points": -0.153,
+     "drugs_per_campaign": 16.2
+    },
+    "rule v2 none / RL none": {
+     "gap_points": 0.146,
+     "drugs_per_campaign": 248.3
+    },
+    "rule v2 repeat / RL repeat": {
+     "gap_points": 0.006,
+     "drugs_per_campaign": 37.0
+    },
+    "rule v2 first test / RL first test": {
+     "gap_points": 0.0,
+     "drugs_per_campaign": 19.4
+    }
+   },
+   "chosen_drugs": {
+    "rule_new_value0": 0.1264,
+    "rl_new_value0": 0.1314,
+    "rule_new_between_line_sd": 0.6963,
+    "rl_new_between_line_sd": 0.7799,
+    "rule_repeat_abs_z": 1.138,
+    "rl_repeat_abs_z": 1.1371,
+    "untested_after_3_value0": 0.0413
+   }
+  }
+ },
+ "rule_v2_value_of_last_plate": {
+  "after rule v2's 3 plates": {
+   "rl_over_rule_v2": 0.7455,
+   "rule_v2_from_repeats": 0.8086,
+   "rl_from_repeats": 0.7556
+  },
+  "after RL's 3 plates": {
+   "rl_over_rule_v2": 0.732,
+   "rule_v2_from_repeats": 0.5532,
+   "rl_from_repeats": 0.5577
+  }
+ }
+}

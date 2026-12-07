@@ -1,0 +1,7 @@
+{
+ "campaigns": 6,
+ "kinds": 14,
+ "policies": 4,
+ "runs": 336,
+ "max_abs_diff_mse": 0.0
+}

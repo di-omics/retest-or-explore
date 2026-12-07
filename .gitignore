@@ -3,3 +3,4 @@ __pycache__/
 data/
 agent_work/results_*.csv
 scaling/out/results/smoke_*
+where_rl_loses/out/*.npz
